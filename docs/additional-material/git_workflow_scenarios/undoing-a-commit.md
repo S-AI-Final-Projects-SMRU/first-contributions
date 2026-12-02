@@ -53,3 +53,49 @@ $ git reset --hard HEAD~2
 The ```git reset --hard HEAD~2``` moves the current branch backward by 2 commit points at the same time reverting all changes you have made and remove the 2 snapshots we have just created from project history.
 
 P.s. Never perform ```git reset --hard``` if you've already pushed your commits to a shared repository as it will cause problems to everyone on that repository.
+## Reproducible Example (`git reset`)
+
+Create a clean temporary repository with a known state:
+
+```bash
+mkdir git-reset-demo && cd git-reset-demo
+git init -b main
+git config user.name "Course Student"
+git config user.email "student@example.invalid"
+
+# Commit A
+printf "alpha\n" > notes.txt
+git add notes.txt
+git commit -m "Commit A: add notes.txt"
+
+# Commit B + branch topic at B
+printf "beta\n" >> notes.txt
+git add notes.txt
+git commit -m "Commit B: append beta"
+COMMIT_B=$(git rev-parse HEAD)
+git branch topic "$COMMIT_B"
+
+# Commit C
+printf "one\n" > todo.txt
+git add todo.txt
+git commit -m "Commit C: add todo.txt"
+```
+
+Undo Commit C while keeping its changes staged:
+
+```bash
+git reset --soft HEAD~1
+```
+
+Expected `git status --short` output:
+
+```text
+A  todo.txt
+```
+
+Expected `git log --oneline --decorate` output:
+
+```text
+<hash-B> (HEAD -> main, topic) Commit B: append beta
+<hash-A> Commit A: add notes.txt
+```

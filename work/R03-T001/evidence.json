@@ -1,0 +1,53 @@
+{
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "3.15.2"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "commits": {
+        "A": "29ce0110123a02b84dc812bc491320367cd59695",
+        "B": "ef8c7f2326bd2dcd234f66e91eb7b3516e366741",
+        "C": "1cd6de7806e9a6ba2fe1172065ef604e0c77b186"
+      },
+      "expected": {
+        "head_matches_B": true,
+        "topic_matches_B": true,
+        "status_short": "A  todo.txt",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      },
+      "actual": {
+        "head_matches_B": true,
+        "topic_matches_B": true,
+        "status_short": "A  todo.txt",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      }
+    },
+    {
+      "run": 2,
+      "commits": {
+        "A": "29ce0110123a02b84dc812bc491320367cd59695",
+        "B": "ef8c7f2326bd2dcd234f66e91eb7b3516e366741",
+        "C": "1cd6de7806e9a6ba2fe1172065ef604e0c77b186"
+      },
+      "expected": {
+        "head_matches_B": true,
+        "topic_matches_B": true,
+        "status_short": "A  todo.txt",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      },
+      "actual": {
+        "head_matches_B": true,
+        "topic_matches_B": true,
+        "status_short": "A  todo.txt",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n"
+      }
+    }
+  ],
+  "status": "PASS"
+}
