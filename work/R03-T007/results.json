@@ -1,0 +1,521 @@
+{
+  "task": "R03-T007",
+  "status": "PASS",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.15.2"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "initial_branch": "main",
+    "isolated_git_config": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_CONFIG_GLOBAL": "<temp_home>/.gitconfig",
+      "local_user_name": "Course Student",
+      "local_user_email": "student@example.invalid",
+      "local_commit_gpgsign": false
+    },
+    "commits": {
+      "A": {
+        "oid": "74da1773d94095b9d475c5dfdfe57a2358b0292f",
+        "tree": "cc2ee81bf7d0a4bce166ed405d146622b745ee3f",
+        "summary": "creates notes.txt with 'alpha\\n'"
+      },
+      "B": {
+        "oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+        "summary": "appends 'beta\\n' to notes.txt; branch topic created here"
+      },
+      "C": {
+        "oid": "e001eb3d1f9e99d51b057f2aebf5a526a6a192c3",
+        "tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "summary": "adds todo.txt with 'one\\n' on main"
+      }
+    },
+    "initial_branches": {
+      "main": "e001eb3d1f9e99d51b057f2aebf5a526a6a192c3",
+      "topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+    }
+  },
+  "cases": {
+    "step_1_reset_soft": {
+      "command": "git reset HEAD~ --soft",
+      "returncode": 0,
+      "expected": {
+        "returncode": 0,
+        "refs_heads_main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "diff_cached_name_only": "todo.txt",
+        "todo_txt_content": "one\n"
+      },
+      "actual": {
+        "returncode": 0,
+        "refs_heads_main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "diff_cached_name_only": "todo.txt",
+        "todo_txt_content": "one\n"
+      }
+    },
+    "step_2_stash": {
+      "command": "git stash",
+      "returncode": 0,
+      "expected": {
+        "returncode": 0,
+        "refs_stash_exists": true,
+        "status_porcelain": "",
+        "todo_txt_in_working_tree": false
+      },
+      "actual": {
+        "returncode": 0,
+        "refs_stash_exists": true,
+        "refs_stash_oid": "fb61457ea038455fdea1a4ca5c5360bef6d354dc",
+        "status_porcelain": "",
+        "todo_txt_in_working_tree": false
+      }
+    },
+    "failing_case": {
+      "command": "git checkout feature",
+      "returncode": 1,
+      "stderr": "error: pathspec 'feature' did not match any file(s) known to git",
+      "expected": {
+        "returncode_nonzero": true,
+        "stderr_non_empty": true,
+        "head_symbolic_ref": "refs/heads/main",
+        "head_oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs_heads_feature_exists": false,
+        "refs_stash_exists": true,
+        "refs_stash_oid": "fb61457ea038455fdea1a4ca5c5360bef6d354dc"
+      },
+      "actual": {
+        "returncode": 1,
+        "stderr_non_empty": true,
+        "head_symbolic_ref": "refs/heads/main",
+        "head_oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs_heads_feature_exists": false,
+        "refs_stash_exists": true,
+        "refs_stash_oid": "fb61457ea038455fdea1a4ca5c5360bef6d354dc"
+      }
+    },
+    "repaired_case": {
+      "commands": [
+        {
+          "command": "git checkout -b feature",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "Switched to a new branch 'feature'"
+        },
+        {
+          "command": "git stash pop",
+          "returncode": 0,
+          "stdout": "On branch feature\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   todo.txt\n\nDropped refs/stash@{0} (fb61457ea038455fdea1a4ca5c5360bef6d354dc)",
+          "stderr": ""
+        },
+        {
+          "command": "git add .",
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": "git commit -m Move todo.txt to feature",
+          "returncode": 0,
+          "stdout": "[feature cd7487b] Move todo.txt to feature\n 1 file changed, 1 insertion(+)\n create mode 100644 todo.txt",
+          "stderr": ""
+        }
+      ],
+      "expected": {
+        "all_returncodes_zero": true,
+        "head_symbolic_ref": "refs/heads/feature",
+        "feature_parent": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "feature_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "todo_txt_content": "one\n",
+        "refs_heads_main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "todo_txt_absent_on_main": true,
+        "refs_heads_topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "status_porcelain": "",
+        "refs_stash_exists": false
+      },
+      "actual": {
+        "all_returncodes_zero": true,
+        "head_symbolic_ref": "refs/heads/feature",
+        "feature_oid": "cd7487bbf5e3daadfd49ba401507d2d309e475fa",
+        "feature_parent": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "feature_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "todo_txt_content": "one\n",
+        "refs_heads_main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "todo_txt_absent_on_main": true,
+        "refs_heads_topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "status_porcelain": "",
+        "refs_stash_exists": false
+      }
+    }
+  },
+  "snapshots": {
+    "initial": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "e001eb3d1f9e99d51b057f2aebf5a526a6a192c3",
+      "head_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "refs": {
+        "refs/heads/main": "e001eb3d1f9e99d51b057f2aebf5a526a6a192c3",
+        "refs/heads/topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+      },
+      "branch_trees": {
+        "main": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "topic": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b"
+      },
+      "stash_exists": false,
+      "stash_oid": null,
+      "status_porcelain": "",
+      "working_tree_files": [
+        "notes.txt",
+        "todo.txt"
+      ]
+    },
+    "after_reset_soft": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "head_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "refs": {
+        "refs/heads/main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/heads/topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+      },
+      "branch_trees": {
+        "main": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+        "topic": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b"
+      },
+      "stash_exists": false,
+      "stash_oid": null,
+      "status_porcelain": "A  todo.txt",
+      "working_tree_files": [
+        "notes.txt",
+        "todo.txt"
+      ]
+    },
+    "after_stash": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "head_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "refs": {
+        "refs/heads/main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/heads/topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/stash": "fb61457ea038455fdea1a4ca5c5360bef6d354dc"
+      },
+      "branch_trees": {
+        "main": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+        "topic": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b"
+      },
+      "stash_exists": true,
+      "stash_oid": "fb61457ea038455fdea1a4ca5c5360bef6d354dc",
+      "status_porcelain": "",
+      "working_tree_files": [
+        "notes.txt"
+      ]
+    },
+    "after_failing_checkout": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "head_tree": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "refs": {
+        "refs/heads/main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/heads/topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/stash": "fb61457ea038455fdea1a4ca5c5360bef6d354dc"
+      },
+      "branch_trees": {
+        "main": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+        "topic": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b"
+      },
+      "stash_exists": true,
+      "stash_oid": "fb61457ea038455fdea1a4ca5c5360bef6d354dc",
+      "status_porcelain": "",
+      "working_tree_files": [
+        "notes.txt"
+      ]
+    },
+    "after_repaired_workflow": {
+      "head_symbolic_ref": "refs/heads/feature",
+      "head_oid": "cd7487bbf5e3daadfd49ba401507d2d309e475fa",
+      "head_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "refs": {
+        "refs/heads/feature": "cd7487bbf5e3daadfd49ba401507d2d309e475fa",
+        "refs/heads/main": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+        "refs/heads/topic": "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+      },
+      "branch_trees": {
+        "feature": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "main": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+        "topic": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b"
+      },
+      "stash_exists": false,
+      "stash_oid": null,
+      "status_porcelain": "",
+      "working_tree_files": [
+        "notes.txt",
+        "todo.txt"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "step": "step_1_reset_soft",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_1_reset_soft",
+      "name": "head_symbolic_ref",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "step": "step_1_reset_soft",
+      "name": "refs_heads_main_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_1_reset_soft",
+      "name": "diff_cached_name_only",
+      "expected": "todo.txt",
+      "actual": "todo.txt",
+      "passed": true
+    },
+    {
+      "step": "step_1_reset_soft",
+      "name": "todo_txt_content",
+      "expected": "one\n",
+      "actual": "one\n",
+      "passed": true
+    },
+    {
+      "step": "step_1_reset_soft",
+      "name": "notes_txt_content",
+      "expected": "alpha\nbeta\n",
+      "actual": "alpha\nbeta\n",
+      "passed": true
+    },
+    {
+      "step": "step_2_stash",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_2_stash",
+      "name": "refs_stash_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "step": "step_2_stash",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "step": "step_2_stash",
+      "name": "todo_txt_in_working_tree",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "exit_code_nonzero",
+      "expected": "!= 0",
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "stderr_non_empty",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "head_symbolic_ref",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "head_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "refs_heads_main_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "refs_heads_feature_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "refs_stash_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "refs_stash_oid_preserved",
+      "expected": "fb61457ea038455fdea1a4ca5c5360bef6d354dc",
+      "actual": "fb61457ea038455fdea1a4ca5c5360bef6d354dc",
+      "passed": true
+    },
+    {
+      "step": "step_3_bad_checkout",
+      "name": "refs_heads_topic_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "exit_code:checkout -b feature",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "exit_code:stash pop",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "exit_code:add .",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "exit_code:commit -m Move todo.txt to feature",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "head_symbolic_ref",
+      "expected": "refs/heads/feature",
+      "actual": "refs/heads/feature",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "feature_parent_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "feature_parents_list",
+      "expected": [
+        "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+      ],
+      "actual": [
+        "c9940658367d4cacc24dda51d9b437df8eafd6f4"
+      ],
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "feature_tree_equals_C_tree",
+      "expected": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "todo_txt_exists",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "todo_txt_content",
+      "expected": "one\n",
+      "actual": "one\n",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "notes_txt_content",
+      "expected": "alpha\nbeta\n",
+      "actual": "alpha\nbeta\n",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "refs_heads_main_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "main_tree_equals_B_tree",
+      "expected": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "actual": "f85b72cccab2aab0cfca333f78ab1ff302be5f7b",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "todo_txt_in_main_tree",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "todo_txt_present_in_feature_tree",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "refs_heads_topic_oid",
+      "expected": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "actual": "c9940658367d4cacc24dda51d9b437df8eafd6f4",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "step": "step_4_repaired",
+      "name": "refs_stash_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ]
+}
