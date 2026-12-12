@@ -1,0 +1,218 @@
+{
+  "task": "R03-T006",
+  "status": "PASS",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python3": "Python 3.15.2"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git",
+    "commits": {
+      "A": "2c43ad4d8d9c10164bec5707fc8ea812272f1a44",
+      "B": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+      "C": "b68c804677ef4f550fb3e83580386e0904a02f56",
+      "M": "76eb486270e24420b7852801bb136136f7d87872"
+    },
+    "tree_c": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+    "initial_state": "main at B, topic at B, HEAD on topic; upstream/main at C (A -> B -> C)",
+    "workflows": {
+      "repo_rebase": [
+        "git fetch upstream",
+        "git rebase upstream/main"
+      ],
+      "repo_pull_merge": [
+        "git pull --no-ff --no-edit upstream main"
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "id": "setup_anchors_both_repos",
+      "description": "Guide setup anchors (`git status`, `git checkout main`, `git remote add upstream`) in both repos",
+      "expected": {
+        "initial_branch": "topic (clean)",
+        "post_checkout_head": "refs/heads/main @ be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+        "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git"
+      },
+      "actual": {
+        "repo_rebase": {
+          "status_before": "On branch topic\nnothing to commit, working tree clean",
+          "head_symbolic_after_checkout": "refs/heads/main",
+          "head_commit_after_checkout": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git"
+        },
+        "repo_pull_merge": {
+          "status_before": "On branch topic\nnothing to commit, working tree clean",
+          "head_symbolic_after_checkout": "refs/heads/main",
+          "head_commit_after_checkout": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ref_commit_rebase",
+      "description": "repo_rebase `refs/heads/main == C == refs/remotes/upstream/main` with 1 parent B",
+      "expected": {
+        "refs_heads_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+        ]
+      },
+      "actual": {
+        "refs_heads_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ref_commit_pull_merge",
+      "description": "repo_pull_merge `refs/heads/main == M != C` with 2 parents B and C",
+      "expected": {
+        "refs_heads_main_not_equal_C": "!= b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "b68c804677ef4f550fb3e83580386e0904a02f56"
+        ]
+      },
+      "actual": {
+        "refs_heads_main": "76eb486270e24420b7852801bb136136f7d87872",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "b68c804677ef4f550fb3e83580386e0904a02f56"
+        ]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "ahead_behind_count",
+      "description": "`git rev-list --left-right --count upstream/main...main` is `0\\t0` vs `0\\t1`",
+      "expected": {
+        "repo_rebase": "0\t0",
+        "repo_pull_merge": "0\t1"
+      },
+      "actual": {
+        "repo_rebase": "0\t0",
+        "repo_pull_merge": "0\t1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "tree_worktree_index_topic_equivalence",
+      "description": "Identical `main^{tree} == C^{tree}`, file contents, clean status/index, and unchanged `topic` at B",
+      "expected": {
+        "main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n",
+        "status_porcelain": "",
+        "refs_heads_topic": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+      },
+      "actual": {
+        "repo_rebase": {
+          "main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+          "notes_txt": "alpha\nbeta\n",
+          "todo_txt": "one\n",
+          "status_porcelain": "",
+          "refs_heads_topic": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+        },
+        "repo_pull_merge": {
+          "main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+          "notes_txt": "alpha\nbeta\n",
+          "todo_txt": "one\n",
+          "status_porcelain": "",
+          "refs_heads_topic": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "repos": {
+    "repo_rebase": {
+      "setup": {
+        "status_before": "On branch topic\nnothing to commit, working tree clean",
+        "head_symbolic_after_checkout": "refs/heads/main",
+        "head_commit_after_checkout": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+        "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git"
+      },
+      "post_sync": {
+        "head_symbolic": "refs/heads/main",
+        "head_commit": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_heads_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_heads_topic": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+        "main_commit": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5"
+        ],
+        "main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "upstream_main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "ahead_behind_upstream_to_main": "0\t0",
+        "rev_list_main": [
+          "b68c804677ef4f550fb3e83580386e0904a02f56",
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "2c43ad4d8d9c10164bec5707fc8ea812272f1a44"
+        ],
+        "status_porcelain": "",
+        "status_short": "",
+        "diff_cached_name_status": "",
+        "diff_worktree_name_status": "",
+        "ls_files": [
+          "notes.txt",
+          "todo.txt"
+        ],
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n",
+        "main_author": "Course Student <student@example.invalid>",
+        "log_graph": "* b68c804 (HEAD -> main, upstream/main, upstream/HEAD) Commit C: add todo.txt\n* be645fb (topic) Commit B: append beta to notes.txt\n* 2c43ad4 Commit A: add notes.txt"
+      }
+    },
+    "repo_pull_merge": {
+      "setup": {
+        "status_before": "On branch topic\nnothing to commit, working tree clean",
+        "head_symbolic_after_checkout": "refs/heads/main",
+        "head_commit_after_checkout": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+        "upstream_url": "file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream.git"
+      },
+      "post_sync": {
+        "head_symbolic": "refs/heads/main",
+        "head_commit": "76eb486270e24420b7852801bb136136f7d87872",
+        "refs_heads_main": "76eb486270e24420b7852801bb136136f7d87872",
+        "refs_remotes_upstream_main": "b68c804677ef4f550fb3e83580386e0904a02f56",
+        "refs_heads_topic": "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+        "main_commit": "76eb486270e24420b7852801bb136136f7d87872",
+        "main_parents": [
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "b68c804677ef4f550fb3e83580386e0904a02f56"
+        ],
+        "main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "upstream_main_tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "ahead_behind_upstream_to_main": "0\t1",
+        "rev_list_main": [
+          "76eb486270e24420b7852801bb136136f7d87872",
+          "be645fbc52b959a7223cd7762bc1c4dfe276b4c5",
+          "b68c804677ef4f550fb3e83580386e0904a02f56",
+          "2c43ad4d8d9c10164bec5707fc8ea812272f1a44"
+        ],
+        "status_porcelain": "",
+        "status_short": "",
+        "diff_cached_name_status": "",
+        "diff_worktree_name_status": "",
+        "ls_files": [
+          "notes.txt",
+          "todo.txt"
+        ],
+        "notes_txt": "alpha\nbeta\n",
+        "todo_txt": "one\n",
+        "main_author": "Course Student <student@example.invalid>",
+        "log_graph": "*   76eb486 (HEAD -> main) Merge branch 'main' of file:///private/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmplwm4zr1m/upstream\n|\\  \n| * b68c804 (upstream/main) Commit C: add todo.txt\n|/  \n* be645fb (topic) Commit B: append beta to notes.txt\n* 2c43ad4 Commit A: add notes.txt"
+      }
+    }
+  }
+}
