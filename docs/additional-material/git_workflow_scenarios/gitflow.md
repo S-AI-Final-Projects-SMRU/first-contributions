@@ -89,6 +89,33 @@ Using a dedicated branch to prepare releases makes it possible for one team to p
     git flow hotfix finish hotfix_branch
     ```
 
+### Prediction-and-Verification Exercise: Creating and Pushing `develop`
+
+- **Setup:** Start in a repository checked out on `main` at Commit `C` (after `A -> B -> C`, where `notes.txt` has `"alpha\nbeta\n"` and `todo.txt` has `"one\n"`), with branch `topic` at Commit `B`, both `main` and `topic` already pushed to a local bare remote `origin`, and a clean index and working tree (`git status --porcelain` is empty).
+- **Predict before running:** After running `git branch develop` and then `git push -u origin develop`, predict what changes in:
+  1. `HEAD` (does `git branch develop` switch branches?)
+  2. Local refs (`refs/heads/*`)
+  3. Remote-tracking refs (`refs/remotes/origin/*`)
+  4. Bare remote refs (`origin`)
+  5. `.git/config` upstream tracking (`branch.develop.*`)
+  6. Index and working tree (`git status --porcelain`)
+- **Commands to run & inspect:**
+  ```bash
+  # Create develop locally and push with upstream tracking
+  git branch develop
+  git push -u origin develop
+
+  # Inspect resulting HEAD, refs, upstream tracking, and status
+  git symbolic-ref HEAD
+  git rev-parse main develop topic origin/develop
+  git rev-parse --abbrev-ref develop@{upstream}
+  git status --porcelain
+  ```
+- **Verified answer:**
+  - **After `git branch develop`:** Creates `refs/heads/develop` at Commit `C` (matching `refs/heads/main`, with `develop^{tree} == C^{tree}`) **without** moving `HEAD` (`HEAD` stays `refs/heads/main`) or modifying the index or working tree (`git status --porcelain` remains empty). `refs/heads/topic` stays at `B`, and `refs/remotes/origin/develop`, bare `origin` `refs/heads/develop`, and `branch.develop.remote` do not exist yet.
+  - **After `git push -u origin develop`:** Creates `refs/heads/develop` on bare `origin` at `C` and creates local `refs/remotes/origin/develop` at `C`, while configuring upstream tracking in `.git/config` (`branch.develop.remote=origin` and `branch.develop.merge=refs/heads/develop`, so `git rev-parse --abbrev-ref develop@{upstream}` prints `origin/develop`). `HEAD` remains `refs/heads/main` at `C`, the index and working tree stay clean, and `refs/heads/topic` (both local and on bare `origin`) remains fixed at `B`.
+  - **Note on `git flow init`:** The optional `git-flow` extension command `git flow init` automates creating the `develop` branch and writing branch-naming configuration, whereas standard Git uses `git branch develop` and `git push -u origin develop` directly.
+
 
 ## Advantages
 

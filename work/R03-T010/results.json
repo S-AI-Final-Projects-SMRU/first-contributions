@@ -1,0 +1,408 @@
+{
+  "task": "R03-T010",
+  "status": "PASS",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.15.2"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "initial_branch": "main",
+    "remote_type": "local bare repository (origin.git) via file:// URL",
+    "isolated_git_config": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_CONFIG_GLOBAL": "<temp_home>/.gitconfig",
+      "local_user_name": "Course Student",
+      "local_user_email": "student@example.invalid"
+    },
+    "commits": {
+      "A": {
+        "oid": "19c01718845b1a2a95627e1f8a0676cfee175e0a",
+        "summary": "creates notes.txt with 'alpha\\n'"
+      },
+      "B": {
+        "oid": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+        "summary": "appends 'beta\\n' to notes.txt; branch topic at B"
+      },
+      "C": {
+        "oid": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "tree": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+        "summary": "adds todo.txt with 'one\\n' on main"
+      }
+    }
+  },
+  "snapshots": {
+    "initial": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "local_refs": {
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+        "refs/remotes/origin/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/remotes/origin/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "origin_bare_refs": {
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "tracking_config": {
+        "branch.develop.remote": null,
+        "branch.develop.merge": null,
+        "develop@{upstream}": null
+      },
+      "diff_cached_name_only": "",
+      "status_porcelain": ""
+    },
+    "after_branch_develop": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "local_refs": {
+        "refs/heads/develop": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+        "refs/remotes/origin/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/remotes/origin/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "origin_bare_refs": {
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "tracking_config": {
+        "branch.develop.remote": null,
+        "branch.develop.merge": null,
+        "develop@{upstream}": null
+      },
+      "diff_cached_name_only": "",
+      "status_porcelain": ""
+    },
+    "after_push_u_origin_develop": {
+      "head_symbolic_ref": "refs/heads/main",
+      "head_oid": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "local_refs": {
+        "refs/heads/develop": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+        "refs/remotes/origin/develop": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/remotes/origin/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/remotes/origin/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "origin_bare_refs": {
+        "refs/heads/develop": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/main": "b6fe180f580279e4240ac8a39eef3939e267e368",
+        "refs/heads/topic": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d"
+      },
+      "tracking_config": {
+        "branch.develop.remote": "origin",
+        "branch.develop.merge": "refs/heads/develop",
+        "develop@{upstream}": "origin/develop"
+      },
+      "diff_cached_name_only": "",
+      "status_porcelain": ""
+    }
+  },
+  "checks": [
+    {
+      "stage": "stage_1_initial",
+      "name": "head_symbolic_ref",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "head_oid",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "refs_heads_topic",
+      "expected": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "actual": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "local_develop_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "origin_tracking_develop_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "bare_origin_main",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "bare_origin_topic",
+      "expected": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "actual": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "bare_origin_develop_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "stage": "stage_1_initial",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "refs_heads_develop_oid",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "develop_matches_main",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "develop_tree_equals_C_tree",
+      "expected": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "actual": "70d571a7a75867c09d38254b1252d5e2402adaa6",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "head_symbolic_ref_unchanged",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "diff_cached_name_only",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "notes_txt_content",
+      "expected": "alpha\nbeta\n",
+      "actual": "alpha\nbeta\n",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "todo_txt_content",
+      "expected": "one\n",
+      "actual": "one\n",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "refs_heads_topic_untouched",
+      "expected": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "actual": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "origin_tracking_develop_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "bare_origin_develop_exists",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "branch_develop_remote_unset",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "stage": "stage_2_branch_develop",
+      "name": "branch_develop_merge_unset",
+      "expected": null,
+      "actual": null,
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "exit_code",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "bare_origin_develop_oid",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "local_origin_tracking_develop_oid",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "branch_develop_remote",
+      "expected": "origin",
+      "actual": "origin",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "branch_develop_merge",
+      "expected": "refs/heads/develop",
+      "actual": "refs/heads/develop",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "develop_upstream_abbrev",
+      "expected": "origin/develop",
+      "actual": "origin/develop",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "head_symbolic_ref_unchanged",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "head_oid_unchanged",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "diff_cached_name_only",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "notes_txt_content",
+      "expected": "alpha\nbeta\n",
+      "actual": "alpha\nbeta\n",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "todo_txt_content",
+      "expected": "one\n",
+      "actual": "one\n",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "local_main_unchanged",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "local_topic_unchanged",
+      "expected": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "actual": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "bare_origin_main_unchanged",
+      "expected": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "actual": "b6fe180f580279e4240ac8a39eef3939e267e368",
+      "passed": true
+    },
+    {
+      "stage": "stage_3_push_u_develop",
+      "name": "bare_origin_topic_unchanged",
+      "expected": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "actual": "4e75099c62d47805aa782bcf3e9a3c7b63fd5d2d",
+      "passed": true
+    },
+    {
+      "stage": "stage_4_doc_integrity",
+      "name": "missing_anchors",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "doc_validation": {
+    "doc_path": "docs/additional-material/git_workflow_scenarios/gitflow.md",
+    "anchors_checked": [
+      "# Gitflow",
+      "<br />",
+      "## Implementation",
+      "## Advantages",
+      "## Disadvantages",
+      "## Summary",
+      "git branch develop",
+      "git push -u origin develop",
+      "git flow init",
+      "Prediction-and-Verification Exercise",
+      "refs/heads/develop",
+      "refs/remotes/origin/develop",
+      "git symbolic-ref HEAD",
+      "git rev-parse --abbrev-ref develop@{upstream}",
+      "branch.develop.remote",
+      "branch.develop.merge"
+    ],
+    "missing_anchors": []
+  }
+}
