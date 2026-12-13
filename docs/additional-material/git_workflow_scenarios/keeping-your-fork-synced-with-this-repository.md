@@ -7,6 +7,36 @@ First, the flow for a full sync should be understood, which is important. In thi
 To keep your two repos up-to-date with my public repo, we first have to fetch and merge the public repo with your local machine's repo.
 Our second move will be to push your local repo to your GitHub fork. As you've seen earlier, it's only from your fork that you can ask for a "pull request". So your GitHub fork is the last repo to be updated.
 
+## Precondition Checklist
+
+Before running `git status`, `git checkout main`, `git remote add upstream https://github.com/firstcontributions/first-contributions.git`, `git fetch upstream`, `git rebase upstream/main`, and `git push origin main`, verify these prerequisites:
+
+- **Repository & remote state:** You are inside a valid Git repository (`git rev-parse --is-inside-work-tree` returns `true`), `origin` points to your fork, and `upstream` is not already configured (check with `git remote -v`).
+- **Current branch:** A local `main` branch exists; inspect your active branch with `git status` and switch with `git checkout main` if you are on a feature branch (e.g., `topic`).
+- **Working tree & staged changes:** No uncommitted or staged changes exist (`git status --porcelain` and `git diff --cached --name-only` are empty) so switching branches and rebasing will not fail or cause unexpected conflicts.
+- **Required local Git config:** Repository-local identity (`user.name` and `user.email`) is set with `git config --local` (leaving global Git configuration untouched).
+
+### Minimal Setup Example
+
+From an already-cloned working repository (for example, while currently checked out on `topic`):
+
+```bash
+# 1. Verify valid work tree and configure repo-local identity (leaves ~/.gitconfig untouched)
+git rev-parse --is-inside-work-tree
+git config --local user.name "Course Student"
+git config --local user.email "student@example.invalid"
+
+# 2. Verify clean staged/working state, branch, and remotes before adding upstream
+git diff --cached --name-only    # expect empty output
+git status --porcelain           # expect empty output
+git status                       # verify current branch (e.g., On branch topic)
+git remote -v                    # verify origin points to your fork and upstream is absent
+
+# 3. Switch to main and add upstream before syncing
+git checkout main
+git remote add upstream https://github.com/firstcontributions/first-contributions.git
+```
+
 Now, let's see how to do it:
 
 First, you must be on your main branch. To know which branch you are on, check the first line of:

@@ -1,0 +1,308 @@
+{
+  "task": "R03-T009",
+  "status": "PASS",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.15.2"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "isolated_git_config": {
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_CONFIG_SYSTEM": "/dev/null",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "local_user_name": "Course Student",
+      "local_user_email": "student@example.invalid"
+    },
+    "remotes": {
+      "origin": "bare local fork via file:// URL (initialized with main=B, topic=B)",
+      "upstream": "bare local upstream via file:// URL (initialized with main=C, added during sync)"
+    },
+    "commits": {
+      "A": {
+        "oid": "6c95433eabc3d3bd3585f3e4f06f65fe3159fbbd",
+        "summary": "creates notes.txt with 'alpha\\n'"
+      },
+      "B": {
+        "oid": "ba541f6c63d33d0b490b011744e98584008a035d",
+        "summary": "appends 'beta\\n' to notes.txt; origin main & topic start at B"
+      },
+      "C": {
+        "oid": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+        "summary": "adds todo.txt with 'one\\n' on upstream/main"
+      }
+    }
+  },
+  "global_gitconfig_proof": {
+    "before": {
+      "path": "/Users/sardarsingh/.gitconfig",
+      "exists": true,
+      "sha256": "811dbcbe56b0175b3094d923077739b088ce063675d6adb6026801ea2a437b38"
+    },
+    "after": {
+      "path": "/Users/sardarsingh/.gitconfig",
+      "exists": true,
+      "sha256": "811dbcbe56b0175b3094d923077739b088ce063675d6adb6026801ea2a437b38"
+    },
+    "untouched": true
+  },
+  "checks": [
+    {
+      "category": "prereq_repo_remote",
+      "name": "is_inside_work_tree",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "category": "prereq_repo_remote",
+      "name": "origin_url",
+      "expected": "file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpof_ksn95/origin.git",
+      "actual": "file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpof_ksn95/origin.git",
+      "passed": true
+    },
+    {
+      "category": "prereq_repo_remote",
+      "name": "upstream_absent_nonzero",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "prereq_local_config",
+      "name": "local_user_name",
+      "expected": "Course Student",
+      "actual": "Course Student",
+      "passed": true
+    },
+    {
+      "category": "prereq_local_config",
+      "name": "local_user_email",
+      "expected": "student@example.invalid",
+      "actual": "student@example.invalid",
+      "passed": true
+    },
+    {
+      "category": "prereq_local_config",
+      "name": "isolated_global_config_empty",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "initial_status_branch",
+      "expected": "On branch topic",
+      "actual": "On branch topic",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "initial_head_symbolic_ref",
+      "expected": "refs/heads/topic",
+      "actual": "refs/heads/topic",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "initial_main_oid",
+      "expected": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "actual": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "initial_topic_oid",
+      "expected": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "actual": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "diff_cached_clean",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "prereq_branch_worktree",
+      "name": "status_porcelain_clean",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "prereq_dirty_index_probe",
+      "name": "staged_probe_detected",
+      "expected": "dirty_probe.txt",
+      "actual": "dirty_probe.txt",
+      "passed": true
+    },
+    {
+      "category": "prereq_dirty_index_probe",
+      "name": "porcelain_probe_detected",
+      "expected": "A  dirty_probe.txt",
+      "actual": "A  dirty_probe.txt",
+      "passed": true
+    },
+    {
+      "category": "prereq_dirty_index_probe",
+      "name": "restored_cached_clean",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "prereq_dirty_index_probe",
+      "name": "restored_porcelain_clean",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "sync_step_1_checkout",
+      "name": "head_symbolic_ref",
+      "expected": "refs/heads/main",
+      "actual": "refs/heads/main",
+      "passed": true
+    },
+    {
+      "category": "sync_step_1_checkout",
+      "name": "head_oid_at_B",
+      "expected": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "actual": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "passed": true
+    },
+    {
+      "category": "sync_step_2_add_upstream",
+      "name": "upstream_url",
+      "expected": "file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpof_ksn95/upstream.git",
+      "actual": "file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpof_ksn95/upstream.git",
+      "passed": true
+    },
+    {
+      "category": "sync_step_3_fetch",
+      "name": "refs_remotes_upstream_main",
+      "expected": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "actual": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "passed": true
+    },
+    {
+      "category": "sync_step_4_rebase",
+      "name": "refs_heads_main",
+      "expected": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "actual": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "passed": true
+    },
+    {
+      "category": "sync_step_4_rebase",
+      "name": "notes_txt",
+      "expected": "alpha\nbeta\n",
+      "actual": "alpha\nbeta\n",
+      "passed": true
+    },
+    {
+      "category": "sync_step_4_rebase",
+      "name": "todo_txt",
+      "expected": "one\n",
+      "actual": "one\n",
+      "passed": true
+    },
+    {
+      "category": "sync_step_4_rebase",
+      "name": "refs_heads_topic_untouched",
+      "expected": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "actual": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "passed": true
+    },
+    {
+      "category": "sync_step_4_rebase",
+      "name": "status_porcelain",
+      "expected": "",
+      "actual": "",
+      "passed": true
+    },
+    {
+      "category": "sync_step_5_push_origin",
+      "name": "origin_bare_main",
+      "expected": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "actual": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "passed": true
+    },
+    {
+      "category": "sync_step_5_push_origin",
+      "name": "origin_bare_topic_untouched",
+      "expected": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "actual": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "passed": true
+    },
+    {
+      "category": "sync_step_5_push_origin",
+      "name": "refs_remotes_origin_main",
+      "expected": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "actual": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "passed": true
+    },
+    {
+      "category": "global_config_integrity",
+      "name": "gitconfig_exists_unchanged",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "category": "global_config_integrity",
+      "name": "gitconfig_sha256_unchanged",
+      "expected": "811dbcbe56b0175b3094d923077739b088ce063675d6adb6026801ea2a437b38",
+      "actual": "811dbcbe56b0175b3094d923077739b088ce063675d6adb6026801ea2a437b38",
+      "passed": true
+    },
+    {
+      "category": "doc_integrity",
+      "name": "missing_anchors",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "final_refs": {
+    "local": {
+      "refs/heads/main": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "refs/heads/topic": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "refs/remotes/origin/HEAD": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "refs/remotes/origin/main": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "refs/remotes/origin/topic": "ba541f6c63d33d0b490b011744e98584008a035d",
+      "refs/remotes/upstream/HEAD": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "refs/remotes/upstream/main": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b"
+    },
+    "origin_bare": {
+      "refs/heads/main": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b",
+      "refs/heads/topic": "ba541f6c63d33d0b490b011744e98584008a035d"
+    },
+    "upstream_bare": {
+      "refs/heads/main": "7c509a61cadb038d2b76ad57a41937c2ee43cb5b"
+    }
+  },
+  "doc_validation": {
+    "doc_path": "docs/additional-material/git_workflow_scenarios/keeping-your-fork-synced-with-this-repository.md",
+    "anchors_checked": [
+      "# Keeping your fork synced with this repository",
+      "<img style=\"float;\" src=\"https://firstcontributions.github.io/assets/additional-material/triangle_workflow.png\" alt=\"triangle workflow\" />",
+      "git status",
+      "git checkout main",
+      "git remote add upstream https://github.com/firstcontributions/first-contributions.git",
+      "git fetch upstream",
+      "git rebase upstream/main",
+      "git push origin main",
+      "## Precondition Checklist",
+      "git rev-parse --is-inside-work-tree",
+      "git status --porcelain",
+      "git diff --cached --name-only",
+      "git config --local",
+      "### Minimal Setup Example",
+      "git config --local user.name \"Course Student\"",
+      "git config --local user.email \"student@example.invalid\""
+    ],
+    "missing_anchors": []
+  }
+}
