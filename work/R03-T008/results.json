@@ -1,0 +1,114 @@
+{
+  "task": "R03-T008",
+  "status": "PASS",
+  "tool_versions": {
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "python": "Python 3.15.2"
+  },
+  "inputs": {
+    "author": "Course Student <student@example.invalid>",
+    "initial_branch": "main",
+    "remote_type": "bare local repository via file:// URL (origin)",
+    "commits": {
+      "A": {
+        "oid": "50acea5dee1c2b89e38020dda87c3f1f3c70180e",
+        "summary": "creates notes.txt with 'alpha\\n'"
+      },
+      "B": {
+        "oid": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+        "summary": "appends 'beta\\n' to notes.txt; branch topic created at B"
+      },
+      "C": {
+        "oid": "3e9ca19c4a9aef4897784eefc9aaeed4d8064ff3",
+        "summary": "adds todo.txt with 'one\\n' on main"
+      }
+    },
+    "amended_commit": {
+      "oid": "7d215e795412575d799285e2addaaaaefd91243b",
+      "message": "Add todo.txt with two items",
+      "change": "appended 'two\\n' to todo.txt and amended Commit C"
+    }
+  },
+  "unittest_run": {
+    "command": "python3 -m unittest tests/guides/test_amending_a_commit.py",
+    "returncode": 0,
+    "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.660s\n\nOK"
+  },
+  "happy_path": {
+    "expected": {
+      "amended_differs_from_C": true,
+      "main_parent": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "main_commit_count": 3,
+      "commit_message": "Add todo.txt with two items",
+      "todo_txt": "one\ntwo\n",
+      "status_porcelain": "",
+      "local_topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "non_force_push_returncode_nonzero": true,
+      "force_with_lease_returncode": 0,
+      "remote_main": "7d215e795412575d799285e2addaaaaefd91243b",
+      "origin_main_tracking": "7d215e795412575d799285e2addaaaaefd91243b",
+      "remote_topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "temp_dir_cleaned_up": true
+    },
+    "actual": {
+      "amended_differs_from_C": true,
+      "main_parent": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "main_commit_count": 3,
+      "commit_message": "Add todo.txt with two items",
+      "todo_txt": "one\ntwo\n",
+      "status_porcelain": "",
+      "local_topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "non_force_push_returncode": 1,
+      "non_force_push_returncode_nonzero": true,
+      "non_force_push_stderr": "To file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpaib9qe_7/remote.git\n ! [rejected]        main -> main (non-fast-forward)\nerror: failed to push some refs to 'file:///var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpaib9qe_7/remote.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.",
+      "force_with_lease_returncode": 0,
+      "remote_main": "7d215e795412575d799285e2addaaaaefd91243b",
+      "origin_main_tracking": "7d215e795412575d799285e2addaaaaefd91243b",
+      "remote_topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+      "temp_dir_cleaned_up": true
+    },
+    "final_refs": {
+      "local": {
+        "refs/heads/main": "7d215e795412575d799285e2addaaaaefd91243b",
+        "refs/heads/topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038",
+        "refs/remotes/origin/main": "7d215e795412575d799285e2addaaaaefd91243b",
+        "refs/remotes/origin/topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038"
+      },
+      "remote": {
+        "refs/heads/main": "7d215e795412575d799285e2addaaaaefd91243b",
+        "refs/heads/topic": "12858b5408c12f7e561f9c1025d5a2ec6c3c2038"
+      }
+    },
+    "temp_dir_path": "/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmpaib9qe_7"
+  },
+  "deliberate_omission": {
+    "omit_amend": true,
+    "expected_failure": true,
+    "actual_failed": true,
+    "assertion_error": "Expected refs/heads/main to change from Commit C (ae048e3d9f2412ec982726aeea91d5d4b7a8500e) after `git commit --amend`, still at ae048e3d9f2412ec982726aeea91d5d4b7a8500e"
+  },
+  "child_failure_and_cleanup": {
+    "called_process_error_raised": true,
+    "returncode": 128,
+    "stderr": "fatal: Needed a single revision",
+    "temp_dir_path": "/var/folders/fb/2c_whdv14b1bc0ftff8g24qm0000gn/T/tmp0_rqwcx2",
+    "temp_dir_cleaned_up": true
+  },
+  "doc_validation": {
+    "doc_path": "docs/additional-material/git_workflow_scenarios/amending-a-commit.md",
+    "anchors_checked": [
+      "# Amending a Commit",
+      "## Changing a recent commit message after pushing to GitHub.",
+      "## Modifying a single commit",
+      "## Modifying commits on remote",
+      "git commit --amend -m",
+      "git push --force",
+      "--force-with-lease",
+      "## Verifying this guide",
+      "tests/guides/test_amending_a_commit.py",
+      "python3 -m unittest tests/guides/test_amending_a_commit.py"
+    ],
+    "missing_anchors": [],
+    "relative_link_valid": true
+  }
+}

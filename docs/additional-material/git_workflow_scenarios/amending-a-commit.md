@@ -64,3 +64,17 @@ git push --force
 ```
 
 > Using `--force-with-lease` is a safer option instead of `--force` which avoids overwriting other people's changes on the remote branch (if you do not intend to do so).
+
+## Verifying this guide
+
+The executable guide test in [tests/guides/test_amending_a_commit.py](../../../tests/guides/test_amending_a_commit.py) uses an isolated temporary repository and a local bare remote (`file://`) to verify the guide's amend-and-push workflow end-to-end:
+
+- Staging an extra change with `git add` and rewriting the latest commit (keeping the commit count unchanged) with `git commit --amend -m`.
+- Confirming a plain non-force `git push` is rejected once local history diverges from the remote branch.
+- Updating the remote branch safely with `git push --force-with-lease` while leaving other branches untouched.
+
+Run the test suite with:
+
+```bash
+python3 -m unittest tests/guides/test_amending_a_commit.py
+```
